@@ -111,5 +111,6 @@ Congratulations! Installation is done!
 * Click on *Panel Settings* in the left hand menu, change the Global Servers Directory from `/var/games/minecraft/crafty` to `/var/games/minecraft` and click *Submit*
 
 That's it! Happy minecrafting!
+
 ---
 EOF
