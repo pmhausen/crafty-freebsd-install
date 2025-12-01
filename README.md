@@ -65,6 +65,7 @@ mkdir /var/games/minecraft/servers
 ```
 
 #### Log out of crafty user back into root
+
 ```sh
 Ctrl-D
 ```
@@ -104,13 +105,73 @@ cat /var/games/minecraft/crafty/app/config/default-creds.txt
 
 Congratulations! Installation is done!
 
-## Access the UI and final steps
+#### Access the UI and final steps
 
 * Open `https://<ip of your server>:8443` in your browser bypassing the TLS certificate warning
 * Use the credentials from the last step to log in
 * Click on *Panel Settings* in the left hand menu, change the Global Servers Directory from `/var/games/minecraft/crafty` to `/var/games/minecraft` and click *Submit*
 
 That's it! Happy minecrafting!
+
+## Update Crafty Controller
+
+The dashboard will notify you of updates to Crafty Controller. If a new version is available follow these steps to update.
+
+### Preparation
+
+#### Switch to the crafty user
+
+Starting logged in as `root` do:
+
+```sh
+su - crafty
+```
+
+#### Recreate your virtual environment
+
+If for any reason in the next steps your virtual Python environment seems broken (errors like `pip3: command not found`) you can recreate it at any time this way:
+
+```sh
+cd
+rm -r .venv
+python3 -m venv .venv
+```
+
+This should rarely be necessary.
+
+#### Activate your virtual environment
+
+```sh
+. .venv/bin/activate
+```
+
+### Update
+
+#### Fetch the latest source
+
+```sh
+cd crafty
+git reset --hard origin/master
+git fetch && git pull
+```
+
+#### Perform the update proper
+
+```sh
+pip3 install -r requirements.txt --no-cache-dir
+```
+
+#### Log out of crafty user back into root
+
+```sh
+Ctrl-D
+```
+
+#### Restart Crafty Controller
+
+```sh
+supervisorctl restart crafty
+```
 
 ---
 EOF
