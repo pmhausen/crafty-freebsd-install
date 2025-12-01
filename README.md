@@ -48,7 +48,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 ```
 
-#### Checkout Crafty Controller and build dependencies
+#### Checkout Crafty Controller source code and build dependencies
 
 ```sh
 git clone https://gitlab.com/crafty-controller/crafty-4.git crafty
