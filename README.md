@@ -84,6 +84,8 @@ environment=TZ="Europe/Berlin",PATH="/usr/local/bin:/usr/bin:/bin"
 EOF
 ```
 
+Adjust time zone as you see fit.
+
 #### Enable and start supervisord
 
 ```sh
