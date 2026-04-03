@@ -29,7 +29,7 @@ pkg autoremove -y
 #### Install packages
 
 ```sh
-pkg install python3 py311-pip py311-sqlite3 py311-supervisor openjdk21 bash git-tiny rust
+pkg install python3 py311-pip py311-sqlite3 py311-supervisor openjdk25 bash git-tiny rust
 ```
 
 ### Create Crafty Controller user and directories
