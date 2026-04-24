@@ -129,18 +129,6 @@ Starting logged in as `root` do:
 su - crafty
 ```
 
-#### Recreate your virtual environment
-
-If for any reason in the next steps your virtual Python environment seems broken (errors like `pip3: command not found`) you can recreate it at any time this way:
-
-```sh
-cd
-rm -r .venv
-python3 -m venv .venv
-```
-
-This should rarely be necessary.
-
 #### Activate your virtual environment
 
 ```sh
@@ -174,6 +162,20 @@ Ctrl-D
 ```sh
 supervisorctl restart crafty
 ```
+
+## Recreate your virtual environment in case something is broken
+
+If for any reason e.g. during an update your virtual Python environment seems broken (errors like `pip3: command not found`) you can recreate it at any time this way:
+
+As the `crafty` user
+
+```sh
+cd
+rm -r .venv
+python3 -m venv .venv
+```
+
+This should rarely be necessary.
 
 ---
 EOF
